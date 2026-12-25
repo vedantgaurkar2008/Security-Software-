@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SCOPE | Cyber Forensic Command Center</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="rail">
+
+            <div class="logo">S<span>.</span></div>
+
+            <div class="rail-links">
+                <button class="rail-btn active" data-view="overview" title="Overview">⌂</button>
+                <button class="rail-btn" data-view="traffic" title="Traffic">⇄</button>
+                <button class="rail-btn" data-view="protocols" title="Protocols">⌘</button>
+                <button class="rail-btn" data-view="network" title="Network Map">◎</button>
+                <button class="rail-btn" data-view="threats" title="Threats">⚠</button>
+                <button class="rail-btn" data-view="incidents" title="Incidents">▣</button>
+                <button class="rail-btn" data-view="paths" title="Attack Paths">⌁</button>
+                <button class="rail-btn" data-view="reports" title="Reports">▤</button>
+            </div>
+
+            <div class="rail-bottom">
+                <button class="rail-btn" data-view="settings" title="Settings">⚙</button>
+                <div class="profile-mark">SC</div>
+            </div>
+
+        </aside>
+
+
+        <main class="workspace">
+
+            <header class="topbar">
+
+                <div class="brand">
+                    <div>
+                        <strong>SCOPE</strong>
+                        <span>FORENSIC INTELLIGENCE</span>
+                    </div>
+                </div>
+
+                <div class="topbar-center">
+                    <span class="live-dot"></span>
+                    <span id="system-status">ENGINE INITIALIZING</span>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="mono" id="clock">--:--:--</span>
+
+                    <button class="primary-btn" id="upload-button">
+                        + IMPORT CAPTURE
+                    </button>
+
+                    <input type="file" id="csv-file" accept=".csv" hidden>
+                </div>
+
+            </header>
+
+
+            <div class="content">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">SECURITY OPERATIONS / INVESTIGATION</div>
+                        <h1 id="page-title">Command Center<span>.</span></h1>
+                        <p id="page-description">
+                            Network intelligence and forensic analysis workspace.
+                        </p>
+                    </div>
+
+                    <div class="capture-info">
+                        <span>ACTIVE INVESTIGATION</span>
+                        <strong id="capture-name">NO CAPTURE LOADED</strong>
+                    </div>
+                </div>
+
+
+                <!-- OVERVIEW -->
+
+                <section class="view active" id="overview">
+
+                    <div class="hero-strip">
+
+                        <div>
+                            <div class="eyebrow cyan">FORENSIC ANALYSIS ENGINE</div>
+                            <h2>See beyond the packet.</h2>
+                            <p>
+                                Investigate network behavior, map communications
+                                and identify suspicious activity.
+                            </p>
+                        </div>
+
+                        <div class="hero-art">
+                            <div class="orbit orbit-one"></div>
+                            <div class="orbit orbit-two"></div>
+                            <div class="orbit-core">S</div>
+                            <div class="orbit-node node-one"></div>
+                            <div class="orbit-node node-two"></div>
+                            <div class="orbit-node node-three"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-heading">
+                        <span>INVESTIGATION METRICS</span>
+                        <span class="mono">01 / OVERVIEW</span>
+                    </div>
+
+
+                    <div class="metrics">
+
+                        <article class="metric">
+                            <span>PACKETS ANALYZED</span>
+                            <strong id="total-packets">—</strong>
+                            <small>Observed packet records</small>
+                        </article>
+
+                        <article class="metric">
+                            <span>UNIQUE ENDPOINTS</span>
+                            <strong id="unique-ips">—</strong>
+                            <small>Distinct IP addresses</small>
+                        </article>
+
+                        <article class="metric">
+                            <span>CONVERSATIONS</span>
+                            <strong id="total-conversations">—</strong>
+                            <small>Communication pairs</small>
+                        </article>
+
+                        <article class="metric alert-metric">
+                            <span>SECURITY INDICATORS</span>
+                            <strong id="total-alerts">—</strong>
+                            <small>Heuristic findings</small>
+                        </article>
+
+                    </div>
+
+
+                    <div class="section-heading">
+                        <span>NETWORK INTELLIGENCE</span>
+                        <span class="mono">02 / VISUALIZATION</span>
+                    </div>
+
+
+                    <div class="main-grid">
+
+                        <article class="surface network-surface">
+
+                            <div class="surface-heading">
+                                <div>
+                                    <h3>Communication Topology</h3>
+                                    <p>Observed endpoint relationships</p>
+                                </div>
+
+                                <span class="tag">NETWORK MAP</span>
+                            </div>
+
+                            <div id="network-graph">
+                                <div class="graph-placeholder">
+                                    <div class="graph-placeholder-icon">◎</div>
+                                    <p>Awaiting network capture</p>
+                                    <small>Import a CSV to visualize observed endpoints.</small>
+                                </div>
+                            </div>
+
+                        </article>
+
+
+                        <article class="surface">
+
+                            <div class="surface-heading">
+                                <div>
+                                    <h3>Protocol Distribution</h3>
+                                    <p>Observed network protocols</p>
+                                </div>
+                            </div>
+
+                            <div class="chart-box">
+                                <canvas id="protocol-chart"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="section-heading">
+                        <span>SECURITY INVESTIGATION</span>
+                        <span class="mono">03 / FINDINGS</span>
+                    </div>
+
+
+                    <article class="surface">
+
+                        <div class="surface-heading">
+                            <div>
+                                <h3>Detection Findings</h3>
+                                <p>Indicators generated by SCOPE analysis engines</p>
+                            </div>
+                            <span class="tag">ANALYST REVIEW</span>
+                        </div>
+
+                        <div class="table-wrap">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>FINDING</th>
+                                        <th>SOURCE</th>
+                                        <th>CATEGORY</th>
+                                        <th>SEVERITY</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recent-alerts">
+                                    <tr>
+                                        <td colspan="4" class="empty">
+                                            No investigation data available.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- TRAFFIC -->
+
+                <section class="view" id="traffic">
+                    <div class="section-heading"><span>TRAFFIC INTELLIGENCE</span></div>
+
+                    <div class="metrics">
+                        <article class="metric">
+                            <span>TOTAL CONVERSATIONS</span>
+                            <strong id="traffic-conversations">—</strong>
+                        </article>
+                        <article class="metric">
+                            <span>INTERNAL IPs</span>
+                            <strong id="internal-ips">—</strong>
+                        </article>
+                        <article class="metric">
+                            <span>EXTERNAL IPs</span>
+                            <strong id="external-ips">—</strong>
+                        </article>
+                        <article class="metric">
+                            <span>TOTAL BYTES</span>
+                            <strong id="traffic-bytes">—</strong>
+                        </article>
+                    </div>
+
+                    <article class="surface">
+                        <div class="surface-heading">
+                            <h3>Top Conversations</h3>
+                        </div>
+
+                        <div id="traffic-content" class="data-content empty">
+                            Import a capture to investigate traffic.
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- PROTOCOLS -->
+
+                <section class="view" id="protocols">
+
+                    <div class="section-heading"><span>PROTOCOL INTELLIGENCE</span></div>
+
+                    <article class="surface">
+                        <h3>Protocol Breakdown</h3>
+                        <div id="protocol-content" class="data-content empty">
+                            No protocol data available.
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- NETWORK -->
+
+                <section class="view" id="network">
+
+                    <div class="section-heading"><span>NETWORK TOPOLOGY</span></div>
+
+                    <article class="surface">
+                        <h3>Endpoint Relationship Graph</h3>
+                        <div id="network-full" class="network-full"></div>
+                    </article>
+
+                </section>
+
+
+                <!-- THREATS -->
+
+                <section class="view" id="threats">
+
+                    <div class="section-heading"><span>THREAT INVESTIGATION</span></div>
+
+                    <article class="surface">
+                        <h3>Security Findings</h3>
+                        <div id="threat-content" class="data-content empty">
+                            No threat analysis available.
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- INCIDENTS -->
+
+                <section class="view" id="incidents">
+
+                    <div class="section-heading"><span>INCIDENT CORRELATION</span></div>
+
+                    <article class="surface">
+                        <h3>Correlated Incidents</h3>
+                        <div id="incident-content" class="data-content empty">
+                            No incidents available.
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- PATHS -->
+
+                <section class="view" id="paths">
+
+                    <div class="section-heading"><span>POTENTIAL COMMUNICATION PATHS</span></div>
+
+                    <article class="surface">
+                        <h3>Path Investigation</h3>
+                        <div id="path-content" class="data-content empty">
+                            No potential paths available.
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- REPORTS -->
+
+                <section class="view" id="reports">
+
+                    <div class="section-heading"><span>FORENSIC REPORT ARCHIVE</span></div>
+
+                    <article class="surface">
+                        <h3>Investigation Reports</h3>
+                        <div id="report-content" class="data-content empty">
+                            No reports generated yet.
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- SETTINGS -->
+
+                <section class="view" id="settings">
+
+                    <div class="section-heading"><span>SYSTEM CONFIGURATION</span></div>
+
+                    <article class="surface settings">
+                        <h3>SCOPE Engine</h3>
+                        <p>Security Capture Observation & Processing Engine</p>
+                        <p>Version: 1.0</p>
+                        <p>Backend: Python / Flask</p>
+                        <p>Analysis: Wireshark CSV metadata</p>
+                        <p>Environment: Local investigation workstation</p>
+                    </article>
+
+                </section>
+
+
+                <footer>
+                    <span>SCOPE © 2026</span>
+                    <span>FORENSIC INTELLIGENCE PLATFORM</span>
+                    <span>LOCAL ENVIRONMENT</span>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
